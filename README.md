@@ -1,8 +1,17 @@
 # Chat with PDF (RAG)
 
-A Streamlit app that lets you upload a PDF and ask questions about it using Google Gemini.
+A Retrieval-Augmented Generation (RAG) web app built with Python, Streamlit, LangChain, FAISS, and the Google Gemini API. Upload any PDF and ask questions grounded directly in the document.
 
-## How to use
-1. Enter your Google Gemini API key in the sidebar.
-2. Upload a PDF file.
-3. Type a question and get an answer from the document.
+## Live Demo
+https://streamlit.app
+
+## How It Works
+- Extracts text from uploaded PDFs using `PyPDFLoader` and splits it into overlapping chunks.
+- Embeds chunks with `gemini-embedding-001` and indexes them in `FAISS`.
+- Retrieves the top matching chunks and generates grounded answers using `gemini-3.5-flash-lite`.
+
+## Run Locally
+1. Install dependencies: `pip install -r requirements.txt`
+2. Start the app: `streamlit run app.py`
+3. Enter your Google Gemini API key in the sidebar and upload a PDF.
+4.
