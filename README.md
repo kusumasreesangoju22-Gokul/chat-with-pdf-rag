@@ -14,4 +14,4 @@ https://streamlit.app
 1. Install dependencies: `pip install -r requirements.txt`
 2. Start the app: `streamlit run app.py`
 3. Enter your Google Gemini API key in the sidebar and upload a PDF.
-4.
+
