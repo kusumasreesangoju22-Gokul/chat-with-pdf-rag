@@ -3,7 +3,7 @@
 A Retrieval-Augmented Generation (RAG) web app built with Python, Streamlit, LangChain, FAISS, and the Google Gemini API. Upload any PDF and ask questions grounded directly in the document.
 
 ## Live Demo
-https://streamlit.app
+https://chat-with-pdf-rag-fdxddxhqhju2uqwbvqgqwn.streamlit.app
 
 ## How It Works
 - Extracts text from uploaded PDFs using `PyPDFLoader` and splits it into overlapping chunks.
