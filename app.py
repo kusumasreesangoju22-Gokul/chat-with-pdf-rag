@@ -23,13 +23,13 @@ if uploaded_file and api_key:
         chunk_size=1000, chunk_overlap=150
     ).split_documents(docs)
 
-    embeddings = GoogleGenerativeAIEmbeddings(model="models/embedding-001")
+    embeddings = GoogleGenerativeAIEmbeddings(model="gemini-embedding-001")
     vector_store = FAISS.from_documents(chunks, embeddings)
 
     question = st.text_input("Ask a question about your PDF:")
     if question:
         matches = vector_store.similarity_search(question, k=3)
         context = "\n\n".join(doc.page_content for doc in matches)
-        llm = ChatGoogleGenerativeAI(model="gemini-1.5-flash")
-        reply = llm.invoke(f"Answer using only this context:\n{context}\n\nQuestion: {question}")
+        llm = ChatGoogleGenerativeAI(model="gemini-3.5-flash-lite")
+        reply = llm.invoke(f"Answer using only this context.\n{context}\n\nQuestion: {question}")
         st.write(reply.content)
